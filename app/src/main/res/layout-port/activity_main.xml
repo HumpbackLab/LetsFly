@@ -19,11 +19,12 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
 
-    <!-- Top Controls Container -->
+    <!-- Keep Settings tappable when the joystick overlaps the toolbar on short screens. -->
     <LinearLayout
             android:id="@+id/topControlsContainer"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:translationZ="1dp"
             android:orientation="horizontal"
             android:padding="@dimen/spacing_s"
             app:layout_constraintEnd_toEndOf="parent"

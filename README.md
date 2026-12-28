@@ -11,7 +11,7 @@
 - **横屏与竖屏模式**: 支持两种方向的自适应用户界面
 - **USB串口通信**: 通过USB直接连接RC硬件，支持CH34x驱动
 - **实时遥测**: 显示通道值和传感器数据以供调试
-- **国际化支持**: 多语言支持框架，现已包含中文翻译
+- 在**语言设置**中可选择跟随系统、简体中文或英语。
 - **操纵杆定制**: 自定义颜色和尺寸以提升用户体验
 
 ## 设置与安装
@@ -73,10 +73,9 @@ ch34x/                                       # USB驱动模块
 
 ## 国际化
 
-应用现在支持多语言：
-- 英语（默认）
-- 简体中文
-- 要添加新语言，在 `app/src/main/res/` 目录下创建相应语言的资源文件夹（如 `values-es/`）并添加 `strings.xml`
+在 **设置 → 语言 / Language** 中选择 **跟随系统**（默认）、**English** 或 **简体中文**。选择立即生效，重启应用后仍会保留。系统语言不受支持时，应用默认使用英语。
+
+添加语言时，请在 `app/src/main/res/` 下创建相应的翻译资源（如 `values-es/strings.xml`），并更新 `xml/locales_config.xml` 和设置页的语言选项。
 
 ## 自定义
 
@@ -131,7 +130,7 @@ An Android application designed for controlling RC aircraft and other devices us
 - **Portrait & Landscape Modes**: Adaptable UI supporting both orientations
 - **USB Serial Communication**: Direct connection to RC hardware via USB with CH34x driver support
 - **Real-time Telemetry**: Display of channel values and sensor data for debugging
-- **Internationalization**: Multi-language support framework with Chinese translation
+- **Language settings** let you follow the system language or choose English or Simplified Chinese.
 - **Customizable Joysticks**: Custom colors and sizes for enhanced user experience
 
 ## Setup & Installation
@@ -193,10 +192,9 @@ ch34x/                                       # USB driver module
 
 ## Internationalization
 
-The app now supports multiple languages:
-- English (default)
-- Chinese Simplified
-- To add a new language, create a corresponding resource folder (e.g., `values-es/`) in `app/src/main/res/` and add `strings.xml`
+Open **Settings → Language / 语言** and choose **Follow system** (default), **English**, or **简体中文** (Simplified Chinese). Your choice takes effect immediately and persists across restarts. English is the fallback for unsupported system languages.
+
+To add a language, create its translation resources under `app/src/main/res/` (for example, `values-es/strings.xml`) and update `xml/locales_config.xml` and the language options in Settings.
 
 ## Customization
 

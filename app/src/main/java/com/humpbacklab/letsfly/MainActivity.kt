@@ -558,6 +558,22 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
+    // Keep the active USB session and joystick state when the app language changes.
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        findViewById<Button>(R.id.openSerialButton).setText(R.string.btn_connect)
+        findViewById<Button>(R.id.settingsButton)?.setText(R.string.btn_settings)
+        findViewById<Button>(R.id.useGyroButton)?.setText(R.string.btn_use_gyro)
+        findViewById<Button>(R.id.toggleLayoutButton)?.setText(R.string.btn_portrait)
+        armSwitch.setText(R.string.btn_arm)
+        ch6SwitchControl.button.setText(R.string.btn_ch6)
+        ch7SwitchControl.button.setText(R.string.btn_ch7)
+        ch8SwitchControl.button.setText(R.string.btn_ch8)
+        videoView.contentDescription = getString(R.string.apfpv_video_description)
+        updateVideoControls()
+        updateBatteryTelemetryView()
+    }
+
     private fun updateVideoControls() {
         videoRotateButton.contentDescription = getString(R.string.video_rotate_description, videoRotationDegrees)
         videoMirrorButton.contentDescription = getString(

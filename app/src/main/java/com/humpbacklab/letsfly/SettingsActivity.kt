@@ -33,7 +33,9 @@ import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
 import kotlin.math.roundToInt
 
 class SettingsActivity : AppCompatActivity() {
@@ -129,6 +131,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private val settingsSections = listOf(
+        Triple(R.id.languageLabel, R.id.languageRadioGroup, R.string.section_language),
         Triple(R.id.gyroSectionLabel, R.id.gyroControlContainer, R.string.section_gyro_control),
         Triple(R.id.channelRangeLabel, R.id.channelRangeContainer, R.string.section_channel_ranges),
         Triple(R.id.displayValuesLabel, R.id.displayValuesContainer, R.string.section_debug_options),
@@ -167,6 +170,7 @@ class SettingsActivity : AppCompatActivity() {
 
         initializeViews()
         setupCollapsibleSections(savedInstanceState)
+        setupLanguageSelection()
         setupGyroToggle()
         setupSensitivitySlider()
         setupChannelRangeSliders()
@@ -259,6 +263,26 @@ class SettingsActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState)
     }
 
+    private fun setupLanguageSelection() {
+        val group = findViewById<RadioGroup>(R.id.languageRadioGroup)
+        val locales = AppCompatDelegate.getApplicationLocales()
+        val selectedId = when (locales[0]?.language) {
+            "en" -> R.id.languageEnglish
+            "zh" -> R.id.languageChinese
+            else -> R.id.languageSystem
+        }
+        group.check(selectedId)
+        group.setOnCheckedChangeListener { _, checkedId ->
+            val selected = when (checkedId) {
+                R.id.languageEnglish -> LocaleListCompat.forLanguageTags("en")
+                R.id.languageChinese -> LocaleListCompat.forLanguageTags("zh-CN")
+                R.id.languageSystem -> LocaleListCompat.getEmptyLocaleList()
+                else -> return@setOnCheckedChangeListener
+            }
+            AppCompatDelegate.setApplicationLocales(selected)
+        }
+    }
+
     private fun setupElrsRateControls() {
         elrsRateRefreshButton.setOnClickListener {
             refreshElrsRatio = ElrsPacketRateClient.active?.refresh(SystemClock.elapsedRealtime()) == true
@@ -328,7 +352,7 @@ class SettingsActivity : AppCompatActivity() {
             startActivity(Intent(Settings.ACTION_WIFI_SETTINGS))
         }
         videoChannelApplyButton.setOnClickListener {
-            val selected = videoChannelOptions.getOrNull(videoChannelSpinner.selectedItemPosition)
+            val selected: Int = videoChannelOptions.getOrNull(videoChannelSpinner.selectedItemPosition)
                 ?: return@setOnClickListener
             if (selected == currentVideoChannel) {
                 videoChannelStatus.setText(R.string.video_channel_already_current)
@@ -347,8 +371,8 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun showVideoChannelOptions(channels: List<Int>, selected: Int?) {
         videoChannelOptions = channels
-        val labels = channels.map { channel ->
-            val frequency = if (channel <= 13) 2407 + channel * 5 else 5000 + channel * 5
+        val labels = channels.map { channel: Int ->
+            val frequency: Int = if (channel <= 13) 2407 + channel * 5 else 5000 + channel * 5
             getString(R.string.video_channel_option, channel, frequency)
         }
         videoChannelSpinner.adapter = ArrayAdapter(
@@ -454,7 +478,7 @@ class SettingsActivity : AppCompatActivity() {
                 .filter { !it.BSSID.equals(ownBssid, ignoreCase = true) }
                 .distinctBy { it.BSSID }
                 .toList()
-            val results = availableResults
+            val results: List<ScanResult> = availableResults
                 .filter { it.timestamp <= 0L ||
                     nowMicros - it.timestamp in 0..120_000_000L }
             if (results.isEmpty() && (availableResults.isNotEmpty() || !updated)) {

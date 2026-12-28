@@ -24,6 +24,56 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <TextView
+            android:id="@+id/languageLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_m"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:layout_marginEnd="@dimen/spacing_m"
+            android:text="@string/section_language"
+            android:textSize="@dimen/text_size_large"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/settingsHeader" />
+
+        <RadioGroup
+            android:id="@+id/languageRadioGroup"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/spacing_m"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_s"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/languageLabel">
+
+            <RadioButton
+                android:id="@+id/languageSystem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/button_min_height"
+                android:saveEnabled="false"
+                android:text="@string/language_system" />
+
+            <RadioButton
+                android:id="@+id/languageEnglish"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/button_min_height"
+                android:saveEnabled="false"
+                android:text="@string/language_english" />
+
+            <RadioButton
+                android:id="@+id/languageChinese"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/button_min_height"
+                android:saveEnabled="false"
+                android:text="@string/language_chinese" />
+        </RadioGroup>
+
         <!-- Gyro Control Section -->
         <TextView
             android:id="@+id/gyroSectionLabel"
@@ -35,7 +85,7 @@
             android:textSize="@dimen/text_size_large"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/settingsHeader" />
+            app:layout_constraintTop_toBottomOf="@id/languageRadioGroup" />
 
         <LinearLayout
             android:id="@+id/gyroControlContainer"

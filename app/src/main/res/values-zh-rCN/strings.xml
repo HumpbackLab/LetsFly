@@ -64,6 +64,8 @@
 
     <!-- Settings Activity Strings -->
     <string name="title_settings">设置</string>
+    <string name="section_language">语言 / Language</string>
+    <string name="language_system">跟随系统</string>
     <string name="section_expand_description">%1$s，已折叠，点按展开</string>
     <string name="section_collapse_description">%1$s，已展开，点按折叠</string>
     <string name="section_gyro_control">陀螺仪控制</string>
